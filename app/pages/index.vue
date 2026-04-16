@@ -1,36 +1,20 @@
 <script setup lang="ts">
-const { data: page } = await useAsyncData('index', () => {
-  return queryCollection('index').first()
-})
-if (!page.value) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: 'Page not found',
-    fatal: true
-  })
-}
-
 useSeoMeta({
-  title: page.value?.seo.title || page.value?.title,
-  ogTitle: page.value?.seo.title || page.value?.title,
-  description: page.value?.seo.description || page.value?.description,
-  ogDescription: page.value?.seo.description || page.value?.description
+  title: 'Fox Resort Hotel - Luxury Village Resort',
+  ogTitle: 'Fox Resort Hotel - Luxury Village Resort',
+  description: 'Luxury village resort with natural beauty. Experience the perfect blend of rustic charm and modern comfort at Fox Resort Hotel. Book your nature retreat today.',
+  ogDescription: 'Luxury village resort with natural beauty. Experience the perfect blend of rustic charm and modern comfort at Fox Resort Hotel.',
+  keywords: 'Fox Resort, village resort, nature hotel, luxury resort, rustic hotel, mountain retreat, nature getaway'
 })
 </script>
 
 <template>
-  <UPage v-if="page">
-    <LandingHero :page />
-    <UPageSection
-      :ui="{
-        container: 'pt-0! lg:grid lg:grid-cols-2 lg:gap-8'
-      }"
-    >
-      <LandingAbout :page />
-      <LandingWorkExperience :page />
-    </UPageSection>
-    <LandingBlog :page />
-    <LandingTestimonials :page />
-    <LandingFAQ :page />
-  </UPage>
+  <div>
+    <ResortHeroSection />
+    <ResortRoomsSection />
+    <ResortActivitiesSection />
+    <ResortOffersSection />
+    <ResortTestimonialsSection />
+    <ResortCTASection />
+  </div>
 </template>

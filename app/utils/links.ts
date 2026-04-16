@@ -5,19 +5,19 @@ export const navLinks: NavigationMenuItem[] = [{
   icon: 'i-lucide-home',
   to: '/'
 }, {
-  label: 'Projects',
-  icon: 'i-lucide-folder',
-  to: '/projects'
+  label: 'Rooms',
+  icon: 'i-lucide-bed-double',
+  to: '/rooms'
 }, {
-  label: 'Blog',
-  icon: 'i-lucide-file-text',
-  to: '/blog'
+  label: 'Gallery',
+  icon: 'i-lucide-images',
+  to: '/gallery'
 }, {
-  label: 'Speaking',
-  icon: 'i-lucide-mic',
-  to: '/speaking'
+  label: 'Booking',
+  icon: 'i-lucide-calendar-check',
+  to: '/booking'
 }, {
-  label: 'About',
-  icon: 'i-lucide-user',
-  to: '/about'
+  label: 'Contact',
+  icon: 'i-lucide-phone',
+  to: '/contact'
 }]

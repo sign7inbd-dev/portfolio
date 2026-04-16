@@ -2,11 +2,9 @@
 </script>
 
 <template>
-  <div>
-    <UContainer class="sm:border-x border-default pt-10">
-      <AppHeader :links="navLinks" />
-      <slot />
-      <AppFooter />
-    </UContainer>
+  <div class="min-h-screen bg-[#0f172a]">
+    <AppHeader :links="navLinks" />
+    <slot />
+    <AppFooter />
   </div>
 </template>

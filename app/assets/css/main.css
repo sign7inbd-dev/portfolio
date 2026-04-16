@@ -4,22 +4,120 @@
 @source "../../../content/**/*";
 
 @theme static {
-  --font-sans: 'Public Sans', sans-serif;
-  --font-serif: 'Instrument Serif', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@theme {
+  /* Fox Resort Color Palette */
+  --color-fox-50: #fff7ed;
+  --color-fox-100: #ffedd5;
+  --color-fox-200: #fed7aa;
+  --color-fox-300: #fdba74;
+  --color-fox-400: #fb923c;
+  --color-fox-500: #ff7a00;
+  --color-fox-600: #ea580c;
+  --color-fox-700: #c2410c;
+  --color-fox-800: #9a3412;
+  --color-fox-900: #7c2d12;
+  --color-fox-950: #431407;
+
+  /* Dark Theme Background Colors */
+  --color-resort-950: #0f172a;
+  --color-resort-900: #1e293b;
+  --color-resort-800: #334155;
+  --color-resort-700: #475569;
 }
 
 :root {
-  --ui-container: var(--container-4xl);
+  --ui-container: var(--container-7xl);
+  --ui-primary: var(--color-fox-500);
+  --ui-bg: var(--color-resort-950);
+  --color-primary-50: var(--color-fox-50);
+  --color-primary-100: var(--color-fox-100);
+  --color-primary-200: var(--color-fox-200);
+  --color-primary-300: var(--color-fox-300);
+  --color-primary-400: var(--color-fox-400);
+  --color-primary-500: var(--color-fox-500);
+  --color-primary-600: var(--color-fox-600);
+  --color-primary-700: var(--color-fox-700);
+  --color-primary-800: var(--color-fox-800);
+  --color-primary-900: var(--color-fox-900);
+  --color-primary-950: var(--color-fox-950);
 
   ::selection {
-    color: #282a30;
-    background-color: #c8c8c8;
+    color: #ffffff;
+    background-color: var(--color-fox-500);
   }
 }
 
-.dark {
-  ::selection {
-    color: #ffffff;
-    background-color: #474747;
+/* Force dark mode styling */
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Custom glow button effect */
+.glow-button {
+  box-shadow: 0 0 20px rgba(255, 122, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 30px rgba(255, 122, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Card hover effects */
+.resort-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(255, 122, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.resort-card:hover {
+  border-color: rgba(255, 122, 0, 0.3);
+  box-shadow: 0 8px 32px rgba(255, 122, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Smooth fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.3) 0%,
+    rgba(15, 23, 42, 0.6) 50%,
+    rgba(15, 23, 42, 0.95) 100%
+  );
+}
+
+/* Section divider */
+.section-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 122, 0, 0.3) 50%,
+    transparent 100%
+  );
+  height: 1px;
 }

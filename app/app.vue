@@ -1,7 +1,5 @@
 <script setup lang="ts">
-const colorMode = useColorMode()
-
-const color = computed(() => colorMode.value === 'dark' ? '#020618' : 'white')
+const color = computed(() => '#0f172a')
 
 useHead({
   meta: [
@@ -13,51 +11,27 @@ useHead({
     { rel: 'icon', href: '/favicon.ico' }
   ],
   htmlAttrs: {
-    lang: 'en'
+    lang: 'en',
+    class: 'dark'
   }
 })
 
 useSeoMeta({
-  titleTemplate: '%s - Nuxt Portfolio Template',
-  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/portfolio-light.png',
-  twitterCard: 'summary_large_image'
+  title: 'Fox Resort Hotel',
+  titleTemplate: '%s | Fox Resort Hotel',
+  description: 'Luxury village resort with natural beauty. Experience the perfect blend of rustic charm and modern comfort at Fox Resort Hotel.',
+  ogImage: '/images/hero-resort.jpg',
+  twitterCard: 'summary_large_image',
+  keywords: 'Fox Resort, village resort, nature hotel, luxury resort, rustic hotel, mountain retreat'
 })
-
-const [{ data: navigation }, { data: files }] = await Promise.all([
-  useAsyncData('navigation', () => {
-    return Promise.all([
-      queryCollectionNavigation('blog')
-    ])
-  }, {
-    transform: data => data.flat()
-  }),
-  useLazyAsyncData('search', () => {
-    return Promise.all([
-      queryCollectionSearchSections('blog')
-    ])
-  }, {
-    server: false,
-    transform: data => data.flat()
-  })
-])
 </script>
 
 <template>
-  <UApp>
+  <UApp class="bg-[#0f172a] min-h-screen">
     <NuxtLayout>
       <UMain class="relative">
         <NuxtPage />
       </UMain>
     </NuxtLayout>
-
-    <ClientOnly>
-      <LazyUContentSearch
-        :files="files"
-        :navigation="navigation"
-        shortcut="meta_k"
-        :links="navLinks"
-        :fuse="{ resultLimit: 42 }"
-      />
-    </ClientOnly>
   </UApp>
 </template>

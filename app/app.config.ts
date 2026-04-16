@@ -1,45 +1,41 @@
 export default defineAppConfig({
   global: {
-    picture: {
-      dark: 'https://images.unsplash.com/photo-1701615004837-40d8573b6652?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      light: 'https://images.unsplash.com/photo-1701615004837-40d8573b6652?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      alt: 'My profile picture'
-    },
-    meetingLink: 'https://cal.com/',
-    email: 'ui-pro@nuxt.com',
-    available: true
+    name: 'Fox Resort Hotel',
+    tagline: 'Relax in Nature, Experience Luxury',
+    phone: '+1 (555) 123-4567',
+    email: 'info@foxresort.com',
+    address: '123 Forest Trail, Mountain Valley, MV 12345',
+    mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a23e28c1191%3A0x49f75d3281df052a!2s150%20Park%20Row%2C%20New%20York%2C%20NY%2010007%2C%20USA!5e0!3m2!1sen!2sin!4v1614684532247!5m2!1sen!2sin'
   },
   ui: {
     colors: {
-      primary: 'blue',
-      neutral: 'neutral'
+      primary: 'fox',
+      neutral: 'slate'
     },
-    pageHero: {
-      slots: {
-        container: 'py-18 sm:py-24 lg:py-32',
-        title: 'mx-auto max-w-xl text-pretty text-3xl sm:text-4xl lg:text-5xl',
-        description: 'mt-2 text-md mx-auto max-w-2xl text-pretty sm:text-md text-muted'
+    button: {
+      defaultVariants: {
+        color: 'primary'
       }
     }
   },
   footer: {
-    credits: `Built with Nuxt UI • © ${new Date().getFullYear()}`,
+    credits: `Fox Resort Hotel - ${new Date().getFullYear()} All Rights Reserved`,
     colorMode: false,
     links: [{
-      'icon': 'i-simple-icons-discord',
-      'to': 'https://go.nuxt.com/discord',
+      'icon': 'i-lucide-facebook',
+      'to': 'https://facebook.com',
       'target': '_blank',
-      'aria-label': 'Nuxt on Discord'
+      'aria-label': 'Fox Resort on Facebook'
     }, {
-      'icon': 'i-simple-icons-x',
-      'to': 'https://go.nuxt.com/x',
+      'icon': 'i-lucide-instagram',
+      'to': 'https://instagram.com',
       'target': '_blank',
-      'aria-label': 'Nuxt on X'
+      'aria-label': 'Fox Resort on Instagram'
     }, {
-      'icon': 'i-simple-icons-github',
-      'to': 'https://github.com/nuxt/ui',
+      'icon': 'i-lucide-twitter',
+      'to': 'https://twitter.com',
       'target': '_blank',
-      'aria-label': 'Nuxt UI on GitHub'
+      'aria-label': 'Fox Resort on Twitter'
     }]
   }
 })
